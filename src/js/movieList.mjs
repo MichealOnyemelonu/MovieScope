@@ -56,6 +56,11 @@ export function renderMovieList(movies) {
     return;
   }
 
+  if (!movies || movies.length === 0) {
+    movieList.innerHTML = "";
+    return;
+  }
+
   movieList.innerHTML = movies
     .map(movieCardTemplate)
     .join("");
