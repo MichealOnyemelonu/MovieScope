@@ -22,15 +22,35 @@
   <body>
     <header class="divider" id="main-header"></header>
 
-    <main>
-  <section id="discover" class="movie-section">
-    <h1>Trending Movies</h1>
+  
 
-    <div id="movie-list" class="movie-grid"></div>
-  </section>
-</main>
+  <main>
+    <section id="discover">
+      <h1>Discover Movies</h1>
 
+      <form id="movie-search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search movies..."
+          required
+        />
 
-    <footer id="main-footer"></footer>
-  </body>
+        <button type="submit">Search</button>
+      </form>
+
+      <select id="genre-filter">
+        <option value="">All Genres</option>
+      </select>
+
+      <h2 id="movie-section-title">Trending Movies</h2>
+
+      <p id="movie-message"></p>
+
+      <div id="movie-list" class="movie-grid"></div>
+    </section>
+  </main>
+  
+  <footer id="main-footer"></footer>
+</body>
 </html>
