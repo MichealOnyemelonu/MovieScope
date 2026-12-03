@@ -38,3 +38,11 @@ export function searchMovies(query) {
 export function getGenres() {
   return fetchFromTMDB("/genre/movie/list");
 }
+
+export function getMovieDetails(movieId) {
+  return fetchFromTMDB(`/movie/${movieId}`);
+}
+
+export function getMovieCredits(movieId) {
+  return fetchFromTMDB(`/movie/${movieId}/credits`);
+}
