@@ -1,0 +1,143 @@
+import { loadHeaderFooter } from "./utils.mjs";
+
+import {
+  getMovieDetails,
+  getMovieCredits,
+} from "./api.mjs";
+
+const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+
+loadHeaderFooter();
+
+const params = new URLSearchParams(window.location.search);
+const movieId = params.get("id");
+
+function displayMovieDetails(movie) {
+  const container = document.querySelector("#movie-details");
+
+  const poster = movie.poster_path
+    ? `${IMAGE_BASE_URL}${movie.poster_path}`
+    : "";
+
+  const genres = movie.genres
+    .map((genre) => genre.name)
+    .join(", ");
+
+  const rating = movie.vote_average.toFixed(1);
+
+  const posterElement = poster
+    ? `<img src="${poster}" alt="" class="details-poster" />`
+    : `<div class="poster-placeholder">Poster unavailable</div>`;
+
+  container.innerHTML = `
+    <div class="movie-details-layout">
+      ${posterElement}
+
+      <div class="details-info">
+        <h1 id="details-title"></h1>
+
+        <p id="details-tagline"></p>
+
+        <p><strong>Release Date:</strong>
+          ${movie.release_date || "N/A"}
+        </p>
+
+        <p><strong>Genres:</strong> ${genres || "N/A"}</p>
+
+        <p><strong>Runtime:</strong>
+          ${movie.runtime ? `${movie.runtime} minutes` : "N/A"}
+        </p>
+
+        <p><strong>Rating:</strong> ⭐ ${rating}/10</p>
+
+        <p><strong>Popularity:</strong>
+          ${movie.popularity.toFixed(1)}
+        </p>
+
+        <h2>Overview</h2>
+
+        <p id="details-overview"></p>
+      </div>
+    </div>
+  `;
+
+  document.querySelector("#details-title").textContent = movie.title;
+  document.querySelector("#details-tagline").textContent =
+    movie.tagline || "";
+  document.querySelector("#details-overview").textContent =
+    movie.overview || "No description available.";
+
+  document.title = `${movie.title} | MovieScope`;
+}
+
+function displayMovieCast(cast) {
+  const container = document.querySelector("#movie-cast");
+
+  const topCast = cast.slice(0, 8);
+
+  if (topCast.length === 0) {
+    container.textContent = "Cast information is unavailable.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  topCast.forEach((person) => {
+    const card = document.createElement("article");
+    card.className = "cast-card";
+
+    if (person.profile_path) {
+      const image = document.createElement("img");
+
+      image.src = `${IMAGE_BASE_URL}${person.profile_path}`;
+      image.alt = "";
+      image.loading = "lazy";
+
+      card.appendChild(image);
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = person.name;
+
+    const character = document.createElement("p");
+    character.textContent = person.character || "Character unavailable";
+
+    card.append(name, character);
+    container.appendChild(card);
+  });
+}
+
+async function loadMovieDetails() {
+  const message = document.querySelector("#details-message");
+
+  if (!movieId || !/^\d+$/.test(movieId)) {
+    message.textContent = "Invalid movie ID.";
+    return;
+  }
+
+  try {
+    const movie = await getMovieDetails(movieId);
+
+    displayMovieDetails(movie);
+
+    message.textContent = "";
+
+    try {
+      const credits = await getMovieCredits(movieId);
+
+      displayMovieCast(credits.cast || []);
+    } catch (error) {
+      console.error("Unable to load cast:", error);
+
+      document.querySelector("#movie-cast").textContent =
+        "Cast information is currently unavailable.";
+    }
+  } catch (error) {
+    console.error("Unable to load movie details:", error);
+
+    message.textContent =
+      "Unable to load movie details. Please try again.";
+  }
+}
+
+loadMovieDetails();
