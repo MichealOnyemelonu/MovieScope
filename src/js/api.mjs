@@ -25,3 +25,16 @@ async function fetchFromTMDB(endpoint) {
 export async function getTrendingMovies() {
   return fetchFromTMDB("/trending/movie/week");
 }
+
+
+export function searchMovies(query) {
+  const encodedQuery = encodeURIComponent(query);
+
+  return fetchFromTMDB(
+    `/search/movie?query=${encodedQuery}&include_adult=false`
+  );
+}
+
+export function getGenres() {
+  return fetchFromTMDB("/genre/movie/list");
+}
