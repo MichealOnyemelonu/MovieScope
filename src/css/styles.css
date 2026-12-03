@@ -201,3 +201,158 @@ button {
 }
 
 /* Responsive styles for header and navigation */
+
+
+
+/* week 6 */
+
+.discover-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.discover-header {
+  margin-bottom: 1.5rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-form input {
+  flex: 1;
+
+  padding: 0.75rem 1rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+
+  font: inherit;
+}
+
+.search-form button {
+  padding: 0.75rem 1.5rem;
+
+  border: none;
+  border-radius: 0.5rem;
+
+  background-color: var(--color-primary);
+  color: white;
+
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+}
+
+.filter-controls div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-controls select {
+  padding: 0.6rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+
+  font: inherit;
+}
+
+.movie-message {
+  margin: 1rem 0;
+}
+
+
+/* Movie Details */
+
+.movie-details-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.movie-details-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.details-poster {
+  width: 100%;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  padding: 3rem 1rem;
+  background-color: var(--color-background-light);
+  text-align: center;
+}
+
+.details-info h1 {
+  margin-bottom: 1rem;
+}
+
+.details-info p {
+  margin-bottom: 0.75rem;
+}
+
+.details-info h2 {
+  margin-top: 1.5rem;
+}
+
+/* Cast */
+
+.cast-section {
+  margin-top: 3rem;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.cast-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-background);
+}
+
+.cast-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.cast-card h3,
+.cast-card p {
+  margin: 0.5rem 1rem;
+}
+
+.cast-card h3 {
+  font-size: var(--font-size-md);
+}
