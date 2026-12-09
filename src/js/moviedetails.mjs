@@ -1,3 +1,10 @@
+/*
+ * MovieScope - Movie Details
+ *
+ * I use this module to bring together movie information from TMDB
+ * and additional ratings from OMDb on a single details page.
+ */
+
 import { loadHeaderFooter } from "./utils.mjs";
 
 import { getMovieDetails, getMovieCredits, getMovieVideos } from "./api.mjs";
@@ -8,9 +15,15 @@ const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 loadHeaderFooter();
 
+// Get the selected movie ID from the URL so the correct movie is displayed.
 const params = new URLSearchParams(window.location.search);
 const movieId = params.get("id");
 
+/*
+ * Display the selected movie's information.
+ * I kept the movie details separate from the cast and trailer
+ * so each section can be updated independently.
+ */
 function displayMovieDetails(movie) {
   const container = document.querySelector("#movie-details");
 
@@ -46,27 +59,25 @@ function displayMovieDetails(movie) {
         </p>
 
         <div class="movie-ratings">
+          <h2>Movie Ratings</h2>
 
-        <h2>Movie Ratings</h2>
-        
-        <p><strong>TMDB:</strong> ⭐ ${rating}/10</p>
-        
+          <p><strong>TMDB:</strong> ⭐ ${rating}/10</p>
+
+          <p>
+            <strong>IMDb:</strong>
+            <span id="imdb-rating">Loading...</span>
+          </p>
+
+          <p>
+            <strong>Rotten Tomatoes:</strong>
+            <span id="rotten-tomatoes-rating">Loading...</span>
+          </p>
+        </div>
+
         <p>
-        <strong>IMDb:</strong>
-        <span id="imdb-rating">Loading...</span>
+          <strong>Popularity:</strong>
+          ${movie.popularity.toFixed(1)}
         </p>
-        
-        <p>
-        <strong>Rotten Tomatoes:</strong>
-        <span id="rotten-tomatoes-rating">Loading...</span>
-        </p>
-        
-      </div>
-      
-      <p>
-        <strong>Popularity:</strong>
-        ${movie.popularity.toFixed(1)}
-      </p>
 
         <h2>Overview</h2>
 
@@ -76,13 +87,21 @@ function displayMovieDetails(movie) {
   `;
 
   document.querySelector("#details-title").textContent = movie.title;
-  document.querySelector("#details-tagline").textContent = movie.tagline || "";
+
+  document.querySelector("#details-tagline").textContent =
+    movie.tagline || "";
+
   document.querySelector("#details-overview").textContent =
     movie.overview || "No description available.";
 
   document.title = `${movie.title} | MovieScope`;
 }
 
+/*
+ * Display additional ratings from OMDb.
+ * I use the IMDb ID provided by TMDB to match the same movie
+ * and show Rotten Tomatoes ratings when available.
+ */
 function displayOMDbRatings(omdbMovie) {
   const imdbRating = document.querySelector("#imdb-rating");
 
@@ -106,6 +125,10 @@ function displayOMDbRatings(omdbMovie) {
   rottenTomatoesRating.textContent = rottenTomatoes?.Value || "N/A";
 }
 
+/*
+ * Display the main cast members and their characters.
+ * I limit the results to eight people to keep the details page manageable.
+ */
 function displayMovieCast(cast) {
   const container = document.querySelector("#movie-cast");
 
@@ -143,6 +166,11 @@ function displayMovieCast(cast) {
   });
 }
 
+/*
+ * Find a YouTube trailer for the selected movie.
+ * I prioritize official trailers and provide a fallback message
+ * when TMDB doesn't return a suitable video.
+ */
 function displayMovieTrailer(videos) {
   const container = document.querySelector("#movie-trailer");
 
@@ -180,9 +208,15 @@ function displayMovieTrailer(videos) {
   container.replaceChildren(iframe);
 }
 
+/*
+ * Load the selected movie and its related information.
+ * I handle trailers, OMDb ratings, and cast separately so
+ * a failure in one section doesn't prevent the others from loading.
+ */
 async function loadMovieDetails() {
   const message = document.querySelector("#details-message");
 
+  // Validate the movie ID before making requests to TMDB.
   if (!movieId || !/^\d+$/.test(movieId)) {
     message.textContent = "Invalid movie ID.";
     return;
@@ -195,6 +229,7 @@ async function loadMovieDetails() {
 
     message.textContent = "";
 
+    // Retrieve the movie trailer without affecting the main details.
     try {
       const videoData = await getMovieVideos(movieId);
 
@@ -209,6 +244,7 @@ async function loadMovieDetails() {
       }
     }
 
+    // Use the IMDb ID to retrieve additional ratings from OMDb.
     if (movie.imdb_id) {
       try {
         const omdbMovie = await getOMDbMovie(movie.imdb_id);
@@ -231,6 +267,7 @@ async function loadMovieDetails() {
       });
     }
 
+    // Retrieve cast information separately from the movie metadata.
     try {
       const credits = await getMovieCredits(movieId);
 
