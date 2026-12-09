@@ -19,9 +19,7 @@ export async function getOMDbMovie(imdbId) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(
-      `OMDb API request failed: ${response.status}`
-    );
+    throw new Error(`OMDb API request failed: ${response.status}`);
   }
 
   const data = await response.json();

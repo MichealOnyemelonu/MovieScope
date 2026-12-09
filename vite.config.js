@@ -4,8 +4,7 @@ import { resolve } from "node:path";
 export default defineConfig({
   root: "src",
   base: "/",
-  
-  
+
   build: {
     outDir: "../dist",
     emptyOutDir: true,
@@ -15,7 +14,7 @@ export default defineConfig({
         main: resolve("src/index.html"),
         movieDetails: resolve("src/movie-details.html"),
         watchlist: resolve("src/watchlist.html"),
-      }
-    }
+      },
+    },
   },
 });

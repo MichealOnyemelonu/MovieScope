@@ -19,36 +19,26 @@ function applyFiltersAndSorting() {
 
   // Filter by genre
   if (genreId) {
-    movies = movies.filter((movie) =>
-      movie.genre_ids?.includes(genreId)
-    );
+    movies = movies.filter((movie) => movie.genre_ids?.includes(genreId));
   }
 
   // Sort movies
   switch (sortBy) {
     case "rating":
-      movies.sort(
-        (a, b) => b.vote_average - a.vote_average
-      );
+      movies.sort((a, b) => b.vote_average - a.vote_average);
       break;
 
     case "popularity":
-      movies.sort(
-        (a, b) => b.popularity - a.popularity
-      );
+      movies.sort((a, b) => b.popularity - a.popularity);
       break;
 
     case "title":
-      movies.sort((a, b) =>
-        a.title.localeCompare(b.title)
-      );
+      movies.sort((a, b) => a.title.localeCompare(b.title));
       break;
 
     case "date":
       movies.sort((a, b) =>
-        (b.release_date || "").localeCompare(
-          a.release_date || ""
-        )
+        (b.release_date || "").localeCompare(a.release_date || ""),
       );
       break;
   }
@@ -80,4 +70,3 @@ export async function setupGenreFilter() {
   genreFilter.addEventListener("change", applyFiltersAndSorting);
   sortFilter.addEventListener("change", applyFiltersAndSorting);
 }
-
