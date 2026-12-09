@@ -356,3 +356,27 @@ button {
 .cast-card h3 {
   font-size: var(--font-size-md);
 }
+
+/* Movie ratings */
+
+.movie-ratings {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.movie-ratings h2 {
+  margin-bottom: 1rem;
+  font-size: var(--font-size-lg);
+}
+
+.movie-ratings p {
+  margin-bottom: 0.5rem;
+}
+
+.movie-ratings strong {
+  color: var(--color-primary);
+}
