@@ -1,9 +1,15 @@
-import { getWatchlist, saveWatchlist } from "./storage.mjs";
+/*
+ * MovieScope - Watchlist Management
+ *
+ * I built this module to let users save movies they want to watch
+ * later and manage their list without creating an account.
+ * The saved movies are kept in localStorage.
+ */
 
+import { getWatchlist, saveWatchlist } from "./storage.mjs";
 import { loadHeaderFooter } from "./utils.mjs";
 
-loadHeaderFooter();
-
+// Check saved movie IDs to identify movies already in the watchlist.
 export function isMovieInWatchlist(movieId) {
   const watchlist = getWatchlist();
 
@@ -11,12 +17,14 @@ export function isMovieInWatchlist(movieId) {
 }
 
 export function addToWatchlist(movie) {
+  // Make sure the movie has a valid ID before saving it.
   if (!movie || !Number.isInteger(Number(movie.id)) || Number(movie.id) <= 0) {
     return false;
   }
 
   const watchlist = getWatchlist();
 
+  // I compare TMDB IDs rather than titles to prevent duplicate entries.
   const alreadySaved = watchlist.some(
     (savedMovie) => Number(savedMovie.id) === Number(movie.id),
   );
@@ -25,6 +33,7 @@ export function addToWatchlist(movie) {
     return false;
   }
 
+  // Save only the movie information needed to display watchlist cards.
   const movieToSave = {
     id: movie.id,
     title: movie.title,
@@ -38,6 +47,10 @@ export function addToWatchlist(movie) {
   return saveWatchlist(updatedWatchlist);
 }
 
+/*
+ * Display saved movies using the same card styling as the homepage.
+ * I also show an empty-state message when nothing has been saved.
+ */
 export function displayWatchlist() {
   const container = document.querySelector("#watchlist-movies");
   const message = document.querySelector("#watchlist-message");
@@ -96,6 +109,7 @@ export function displayWatchlist() {
   });
 }
 
+// Remove a movie by its TMDB ID and save the updated list.
 export function removeFromWatchlist(movieId) {
   const watchlist = getWatchlist();
 
@@ -110,6 +124,10 @@ export function removeFromWatchlist(movieId) {
   return saveWatchlist(updatedWatchlist);
 }
 
+/*
+ * I use one click listener for the watchlist container
+ * because the movie cards are generated dynamically.
+ */
 function setupWatchlistRemoval() {
   const container = document.querySelector("#watchlist-movies");
 
@@ -130,6 +148,7 @@ function setupWatchlistRemoval() {
   });
 }
 
+// Initialize the watchlist interface only on the watchlist page.
 if (document.querySelector("#watchlist-movies")) {
   loadHeaderFooter();
 
