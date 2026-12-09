@@ -1,4 +1,4 @@
-import { loadHeaderFooter } from "./utils.mjs";
+import { loadHeaderFooter, showLoading, hideLoading } from "./utils.mjs";
 import { getTrendingMovies } from "./api.mjs";
 import { renderMovieList } from "./movieList.mjs";
 import {
@@ -13,22 +13,19 @@ console.log("MovieScope main.mjs is running");
 async function loadTrendingMovies() {
   const message = document.querySelector("#movie-message");
 
-  try {
-    message.textContent = "Loading movies...";
+  showLoading("#movie-list", "Loading trending movies...");
 
+  try {
     const data = await getTrendingMovies();
 
-    console.log("Trending movies:", data.results);
-
     setMoviesForFiltering(data.results);
-    renderMovieList(data.results);
 
     message.textContent = "";
+
   } catch (error) {
-    console.error(
-      "Unable to load trending movies:",
-      error
-    );
+    console.error("Unable to load trending movies:", error);
+
+    hideLoading("#movie-list");
 
     message.textContent =
       "Unable to load trending movies. Please try again.";
