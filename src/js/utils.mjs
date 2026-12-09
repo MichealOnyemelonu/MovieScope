@@ -40,3 +40,30 @@ function setupMobileMenu() {
     }
   });
 }
+
+export function showLoading(containerId, message = "Loading...") {
+  const container = document.querySelector(containerId);
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const spinner = document.createElement("div");
+  spinner.className = "loading-spinner";
+  spinner.setAttribute("aria-hidden", "true");
+
+  const text = document.createElement("p");
+  text.className = "loading-message";
+  text.textContent = message;
+  text.setAttribute("role", "status");
+
+  container.append(spinner, text);
+}
+
+export function hideLoading(containerId) {
+  const container = document.querySelector(containerId);
+
+  if (!container) return;
+
+  container.replaceChildren();
+}
