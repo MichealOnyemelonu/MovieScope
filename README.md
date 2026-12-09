@@ -92,6 +92,7 @@ MovieScope/
 │   │   ├── api.mjs
 │   │   ├── movie-list.mjs
 │   │   ├── movie-details.mjs
+│   │   ├── omdb.mjs
 │   │   ├── search.mjs
 │   │   ├── filters.mjs
 │   │   ├── watchlist.mjs
