@@ -1,8 +1,16 @@
+/*
+ * MovieScope - Movie Filtering and Sorting
+ *
+ * I use this module to manage genre filtering and sorting
+ * for both trending movies and search results.
+ */
+
 import { getGenres } from "./api.mjs";
 import { renderMovieList } from "./movieList.mjs";
 
 let currentMovies = [];
 
+// Keep the latest movie results available for filtering and sorting.
 export function setMoviesForFiltering(movies) {
   currentMovies = movies;
   applyFiltersAndSorting();
@@ -15,14 +23,15 @@ function applyFiltersAndSorting() {
   const genreId = Number(genreFilter?.value);
   const sortBy = sortFilter?.value || "popularity";
 
+  // Copy the movie list so sorting doesn't change the original results.
   let movies = [...currentMovies];
 
-  // Filter by genre
+  // Narrow the current results to the selected genre.
   if (genreId) {
     movies = movies.filter((movie) => movie.genre_ids?.includes(genreId));
   }
 
-  // Sort movies
+  // Let users organize movies by rating, popularity, title, or release date.
   switch (sortBy) {
     case "rating":
       movies.sort((a, b) => b.vote_average - a.vote_average);
@@ -55,6 +64,7 @@ export async function setupGenreFilter() {
   try {
     const data = await getGenres();
 
+    // Populate the dropdown from TMDB instead of hardcoding genres.
     data.genres.forEach((genre) => {
       const option = document.createElement("option");
 
@@ -67,6 +77,7 @@ export async function setupGenreFilter() {
     console.error("Unable to load genres:", error);
   }
 
+  // Reapply both controls whenever the user changes either selection.
   genreFilter.addEventListener("change", applyFiltersAndSorting);
   sortFilter.addEventListener("change", applyFiltersAndSorting);
 }
