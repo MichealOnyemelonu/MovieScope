@@ -1,3 +1,10 @@
+/*
+ * MovieScope - Movie Search
+ *
+ * I use this module to handle movie searches, validate user input,
+ * and display search results or feedback when no movies are found.
+ */
+
 import { searchMovies } from "./api.mjs";
 import { setMoviesForFiltering } from "./filters.mjs";
 
@@ -16,7 +23,8 @@ export function setupSearch() {
 
     const query = input.value.trim();
 
-    // Validate the search query.
+    // I trim the search input and require at least two characters
+    // to avoid sending empty or unnecessary requests to TMDB.
     if (query.length < 2) {
       message.textContent = "Please enter at least 2 characters.";
       return;
@@ -29,6 +37,7 @@ export function setupSearch() {
 
       title.textContent = `Search Results for "${query}"`;
 
+      // Clear previous movie cards when TMDB finds no matching titles.
       if (data.results.length === 0) {
         setMoviesForFiltering([]);
 
@@ -37,13 +46,16 @@ export function setupSearch() {
         return;
       }
 
+      // Reuse the filtering and sorting logic for search results.
       setMoviesForFiltering(data.results);
 
       message.textContent = "";
     } catch (error) {
       console.error("Movie search failed:", error);
 
-      message.textContent = "We couldn't search for movies. Please try again.";
+      // Give users a clear message if the API request fails.
+      message.textContent =
+        "We couldn't search for movies. Please try again.";
     }
   });
 }
