@@ -114,3 +114,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card {
+    animation: none;
+    transition: none;
+  }
+
+  .movie-card:hover {
+    transform: none;
+  }
+}
