@@ -31,7 +31,7 @@ function displayMovieDetails(movie) {
       ${posterElement}
 
       <div class="details-info">
-        <h1 id="details-title"></h1>
+        <h2 id="details-title"></h2>
 
         <p id="details-tagline"></p>
 
