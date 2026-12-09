@@ -1,6 +1,6 @@
 import { loadHeaderFooter, showLoading, hideLoading } from "./utils.mjs";
 import { getTrendingMovies } from "./api.mjs";
-import { renderMovieList } from "./movieList.mjs";
+import { setupSearch } from "./search.mjs";
 import {
   setupGenreFilter,
   setMoviesForFiltering,
@@ -34,4 +34,5 @@ async function loadTrendingMovies() {
 
 
 setupGenreFilter();
+setupSearch();
 loadTrendingMovies();
