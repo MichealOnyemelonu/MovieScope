@@ -4,7 +4,6 @@ const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 
 console.log("TMDB token loaded:", Boolean(TOKEN));
 
-
 async function fetchFromTMDB(endpoint) {
   if (!TOKEN) {
     throw new Error("TMDB API token is missing.");
@@ -20,10 +19,9 @@ async function fetchFromTMDB(endpoint) {
       },
     });
   } catch (error) {
-    throw new Error(
-      "Network error: Unable to connect to TMDB.",
-      { cause: error }
-    );
+    throw new Error("Network error: Unable to connect to TMDB.", {
+      cause: error,
+    });
   }
 
   if (response.status === 401) {
@@ -31,15 +29,11 @@ async function fetchFromTMDB(endpoint) {
   }
 
   if (response.status === 429) {
-    throw new Error(
-      "Too many requests. Please try again later."
-    );
+    throw new Error("Too many requests. Please try again later.");
   }
 
   if (!response.ok) {
-    throw new Error(
-      `TMDB request failed: ${response.status}`
-    );
+    throw new Error(`TMDB request failed: ${response.status}`);
   }
 
   return response.json();
@@ -49,12 +43,11 @@ export async function getTrendingMovies() {
   return fetchFromTMDB("/trending/movie/week");
 }
 
-
 export function searchMovies(query) {
   const encodedQuery = encodeURIComponent(query);
 
   return fetchFromTMDB(
-    `/search/movie?query=${encodedQuery}&include_adult=false`
+    `/search/movie?query=${encodedQuery}&include_adult=false`,
   );
 }
 

@@ -19,10 +19,7 @@ export function getWatchlist() {
 
 export function saveWatchlist(movies) {
   try {
-    localStorage.setItem(
-      WATCHLIST_KEY,
-      JSON.stringify(movies)
-    );
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(movies));
 
     return true;
   } catch (error) {

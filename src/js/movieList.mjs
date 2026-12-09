@@ -1,8 +1,4 @@
-import {
-  addToWatchlist,
-  isMovieInWatchlist,
-} from "./watchList.mjs";
-
+import { addToWatchlist, isMovieInWatchlist } from "./watchList.mjs";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
@@ -11,9 +7,7 @@ function movieCardTemplate(movie) {
     ? movie.release_date.slice(0, 4)
     : "N/A";
 
-  const rating = movie.vote_average
-    ? movie.vote_average.toFixed(1)
-    : "N/A";
+  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "N/A";
 
   const poster = movie.poster_path
     ? `${IMAGE_BASE_URL}${movie.poster_path}`
@@ -69,26 +63,22 @@ export function renderMovieList(movies) {
     return;
   }
 
-  movieList.innerHTML = movies
-    .map(movieCardTemplate)
-    .join("");
-  
+  movieList.innerHTML = movies.map(movieCardTemplate).join("");
+
   movieList.querySelectorAll(".movie-poster").forEach((image) => {
-  image.addEventListener("error", () => {
-    if (!image.src.endsWith("/images/no-poster.svg")) {
-      image.src = "/images/no-poster.svg";
-    }
+    image.addEventListener("error", () => {
+      if (!image.src.endsWith("/images/no-poster.svg")) {
+        image.src = "/images/no-poster.svg";
+      }
+    });
   });
-});
 
   const buttons = movieList.querySelectorAll(".watchlist-button");
 
   buttons.forEach((button) => {
     const movieId = Number(button.dataset.movieId);
 
-    const movie = movies.find(
-      (item) => Number(item.id) === movieId
-    );
+    const movie = movies.find((item) => Number(item.id) === movieId);
 
     if (!movie) return;
 

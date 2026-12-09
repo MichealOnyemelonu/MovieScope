@@ -46,7 +46,6 @@
   }
 }
 
-
 /* Responsive styles for movie cards */
 
 @media (max-width: 768px) {
@@ -112,5 +111,16 @@
 @media (max-width: 480px) {
   .cast-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card {
+    animation: none;
+    transition: none;
+  }
+
+  .movie-card:hover {
+    transform: none;
   }
 }

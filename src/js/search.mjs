@@ -27,24 +27,23 @@ export function setupSearch() {
     try {
       const data = await searchMovies(query);
 
-  title.textContent = `Search Results for "${query}"`;
+      title.textContent = `Search Results for "${query}"`;
 
-  if (data.results.length === 0) {
-    setMoviesForFiltering([]);
+      if (data.results.length === 0) {
+        setMoviesForFiltering([]);
 
-    message.textContent = `No movies found for "${query}".`;
+        message.textContent = `No movies found for "${query}".`;
 
-    return;
-  }
+        return;
+      }
 
-  setMoviesForFiltering(data.results);
+      setMoviesForFiltering(data.results);
 
-  message.textContent = "";
-} catch (error) {
-  console.error("Movie search failed:", error);
+      message.textContent = "";
+    } catch (error) {
+      console.error("Movie search failed:", error);
 
-  message.textContent =
-    "We couldn't search for movies. Please try again.";
-}
-});
+      message.textContent = "We couldn't search for movies. Please try again.";
+    }
+  });
 }

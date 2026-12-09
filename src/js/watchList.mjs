@@ -1,7 +1,4 @@
-import {
-  getWatchlist,
-  saveWatchlist,
-} from "./storage.mjs";
+import { getWatchlist, saveWatchlist } from "./storage.mjs";
 
 import { loadHeaderFooter } from "./utils.mjs";
 
@@ -10,12 +7,8 @@ loadHeaderFooter();
 export function isMovieInWatchlist(movieId) {
   const watchlist = getWatchlist();
 
-  return watchlist.some(
-    (movie) => Number(movie.id) === Number(movieId)
-  );
+  return watchlist.some((movie) => Number(movie.id) === Number(movieId));
 }
-
-
 
 export function addToWatchlist(movie) {
   if (!movie || !Number.isInteger(Number(movie.id)) || Number(movie.id) <= 0) {
@@ -25,7 +18,7 @@ export function addToWatchlist(movie) {
   const watchlist = getWatchlist();
 
   const alreadySaved = watchlist.some(
-    (savedMovie) => Number(savedMovie.id) === Number(movie.id)
+    (savedMovie) => Number(savedMovie.id) === Number(movie.id),
   );
 
   if (alreadySaved) {
@@ -107,7 +100,7 @@ export function removeFromWatchlist(movieId) {
   const watchlist = getWatchlist();
 
   const updatedWatchlist = watchlist.filter(
-    (movie) => Number(movie.id) !== Number(movieId)
+    (movie) => Number(movie.id) !== Number(movieId),
   );
 
   if (updatedWatchlist.length === watchlist.length) {
@@ -123,9 +116,7 @@ function setupWatchlistRemoval() {
   if (!container) return;
 
   container.addEventListener("click", (event) => {
-    const button = event.target.closest(
-      ".remove-watchlist-button"
-    );
+    const button = event.target.closest(".remove-watchlist-button");
 
     if (!button) return;
 

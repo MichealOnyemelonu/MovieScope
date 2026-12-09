@@ -1,10 +1,7 @@
 import { loadHeaderFooter, showLoading, hideLoading } from "./utils.mjs";
 import { getTrendingMovies } from "./api.mjs";
 import { setupSearch } from "./search.mjs";
-import {
-  setupGenreFilter,
-  setMoviesForFiltering,
-} from "./filters.mjs";
+import { setupGenreFilter, setMoviesForFiltering } from "./filters.mjs";
 
 loadHeaderFooter();
 
@@ -21,17 +18,14 @@ async function loadTrendingMovies() {
     setMoviesForFiltering(data.results);
 
     message.textContent = "";
-
   } catch (error) {
     console.error("Unable to load trending movies:", error);
 
     hideLoading("#movie-list");
 
-    message.textContent =
-      "Unable to load trending movies. Please try again.";
+    message.textContent = "Unable to load trending movies. Please try again.";
   }
 }
-
 
 setupGenreFilter();
 setupSearch();

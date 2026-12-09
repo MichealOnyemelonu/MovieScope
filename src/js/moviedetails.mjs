@@ -1,10 +1,6 @@
 import { loadHeaderFooter } from "./utils.mjs";
 
-import {
-  getMovieDetails,
-  getMovieCredits,
-  getMovieVideos,
-} from "./api.mjs";
+import { getMovieDetails, getMovieCredits, getMovieVideos } from "./api.mjs";
 
 import { getOMDbMovie } from "./omdb.mjs";
 
@@ -22,9 +18,7 @@ function displayMovieDetails(movie) {
     ? `${IMAGE_BASE_URL}${movie.poster_path}`
     : "/images/no-poster.svg";
 
-  const genres = movie.genres
-    .map((genre) => genre.name)
-    .join(", ");
+  const genres = movie.genres.map((genre) => genre.name).join(", ");
 
   const rating = movie.vote_average.toFixed(1);
 
@@ -82,8 +76,7 @@ function displayMovieDetails(movie) {
   `;
 
   document.querySelector("#details-title").textContent = movie.title;
-  document.querySelector("#details-tagline").textContent =
-    movie.tagline || "";
+  document.querySelector("#details-tagline").textContent = movie.tagline || "";
   document.querySelector("#details-overview").textContent =
     movie.overview || "No description available.";
 
@@ -94,7 +87,7 @@ function displayOMDbRatings(omdbMovie) {
   const imdbRating = document.querySelector("#imdb-rating");
 
   const rottenTomatoesRating = document.querySelector(
-    "#rotten-tomatoes-rating"
+    "#rotten-tomatoes-rating",
   );
 
   if (!imdbRating || !rottenTomatoesRating) {
@@ -107,11 +100,10 @@ function displayOMDbRatings(omdbMovie) {
       : "N/A";
 
   const rottenTomatoes = omdbMovie.Ratings?.find(
-    (rating) => rating.Source === "Rotten Tomatoes"
+    (rating) => rating.Source === "Rotten Tomatoes",
   );
 
-  rottenTomatoesRating.textContent =
-    rottenTomatoes?.Value || "N/A";
+  rottenTomatoesRating.textContent = rottenTomatoes?.Value || "N/A";
 }
 
 function displayMovieCast(cast) {
@@ -161,12 +153,10 @@ function displayMovieTrailer(videos) {
       (video) =>
         video.site === "YouTube" &&
         video.type === "Trailer" &&
-        video.official === true
+        video.official === true,
     ) ||
     videos.find(
-      (video) =>
-        video.site === "YouTube" &&
-        video.type === "Trailer"
+      (video) => video.site === "YouTube" && video.type === "Trailer",
     );
 
   if (!trailer) {
@@ -203,46 +193,43 @@ async function loadMovieDetails() {
 
     displayMovieDetails(movie);
 
-
-
     message.textContent = "";
 
     try {
-  const videoData = await getMovieVideos(movieId);
+      const videoData = await getMovieVideos(movieId);
 
-  displayMovieTrailer(videoData.results || []);
-} catch (error) {
-  console.error("Unable to load trailer:", error);
+      displayMovieTrailer(videoData.results || []);
+    } catch (error) {
+      console.error("Unable to load trailer:", error);
 
-  const container = document.querySelector("#movie-trailer");
+      const container = document.querySelector("#movie-trailer");
 
-  if (container) {
-    container.textContent =
-      "Trailer is currently unavailable.";
-  }
-}
+      if (container) {
+        container.textContent = "Trailer is currently unavailable.";
+      }
+    }
 
     if (movie.imdb_id) {
-  try {
-    const omdbMovie = await getOMDbMovie(movie.imdb_id);
+      try {
+        const omdbMovie = await getOMDbMovie(movie.imdb_id);
 
-    if (omdbMovie) {
-      displayOMDbRatings(omdbMovie);
+        if (omdbMovie) {
+          displayOMDbRatings(omdbMovie);
+        }
+      } catch (error) {
+        console.error("Unable to load OMDb ratings:", error);
+
+        displayOMDbRatings({
+          imdbRating: "N/A",
+          Ratings: [],
+        });
+      }
+    } else {
+      displayOMDbRatings({
+        imdbRating: "N/A",
+        Ratings: [],
+      });
     }
-  } catch (error) {
-    console.error("Unable to load OMDb ratings:", error);
-
-    displayOMDbRatings({
-      imdbRating: "N/A",
-      Ratings: [],
-    });
-  }
-} else {
-  displayOMDbRatings({
-    imdbRating: "N/A",
-    Ratings: [],
-  });
-}
 
     try {
       const credits = await getMovieCredits(movieId);
@@ -257,8 +244,7 @@ async function loadMovieDetails() {
   } catch (error) {
     console.error("Unable to load movie details:", error);
 
-    message.textContent =
-      "Unable to load movie details. Please try again.";
+    message.textContent = "Unable to load movie details. Please try again.";
   }
 }
 
