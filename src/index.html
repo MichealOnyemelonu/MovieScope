@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- SEO: Describe the application's purpose for search engines. -->
     <meta
       name="description"
       content="Discover movies and create your personal watchlist with MovieScope."
@@ -11,22 +12,29 @@
 
     <title>MovieScope | Discover Movies</title>
 
+    <!-- MovieScope branding: Browser tab icon. -->
     <link rel="icon" type="image/svg+xml" href="/images/SVG-preview.svg" />
 
+    <!-- Shared application styles, movie cards, and responsive layouts. -->
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/movie-cards.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
 
+    <!-- Initialize the homepage using JavaScript ES modules. -->
     <script type="module" src="/js/main.mjs"></script>
   </head>
 
   <body>
+    <!-- Shared header loaded dynamically from the header partial. -->
     <header class="divider" id="main-header"></header>
 
     <main>
+      <!-- Main movie discovery section. -->
       <section id="discover">
         <h1>Discover Movies</h1>
 
+        <!-- Search form handled by search.mjs.
+             novalidate allows JavaScript to display custom validation messages. -->
         <form id="movie-search" novalidate>
           <label for="search-input">Search for a movie</label>
 
@@ -40,10 +48,14 @@
           <button type="submit">Search</button>
         </form>
 
+        <!-- Genre filtering populated dynamically using TMDB API data. -->
+        <label for="genre-filter">Filter by Genre</label>
+
         <select id="genre-filter">
           <option value="">All Genres</option>
         </select>
 
+        <!-- Sorting controls managed by filters.mjs. -->
         <label for="sort-filter">Sort By</label>
 
         <select id="sort-filter">
@@ -53,14 +65,18 @@
           <option value="date">Newest First</option>
         </select>
 
+        <!-- Heading updated dynamically for trending movies or search results. -->
         <h2 id="movie-section-title">Trending Movies</h2>
 
+        <!-- Accessible status messages for loading, errors, and empty results. -->
         <p id="movie-message" aria-live="polite"></p>
 
+        <!-- JavaScript inserts reusable movie cards into this container. -->
         <div id="movie-list" class="movie-grid"></div>
       </section>
     </main>
 
+    <!-- Shared footer loaded dynamically from the footer partial. -->
     <footer id="main-footer"></footer>
   </body>
 </html>
