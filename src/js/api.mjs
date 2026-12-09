@@ -6,16 +6,39 @@ console.log("TMDB token loaded:", Boolean(TOKEN));
 
 
 async function fetchFromTMDB(endpoint) {
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-      accept: "application/json",
-    },
-  });
+  if (!TOKEN) {
+    throw new Error("TMDB API token is missing.");
+  }
+
+  let response;
+
+  try {
+    response = await fetch(`${BASE_URL}${endpoint}`, {
+      headers: {
+        Authorization: `Bearer ${TOKEN}`,
+        accept: "application/json",
+      },
+    });
+  } catch (error) {
+    throw new Error(
+      "Network error: Unable to connect to TMDB.",
+      { cause: error }
+    );
+  }
+
+  if (response.status === 401) {
+    throw new Error("TMDB authentication failed.");
+  }
+
+  if (response.status === 429) {
+    throw new Error(
+      "Too many requests. Please try again later."
+    );
+  }
 
   if (!response.ok) {
     throw new Error(
-      `TMDB request failed: ${response.status} ${response.statusText}`
+      `TMDB request failed: ${response.status}`
     );
   }
 
