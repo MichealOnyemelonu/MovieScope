@@ -1,3 +1,11 @@
+/*
+ * MovieScope - Shared Utilities
+ *
+ * I use this module for features shared across MovieScope's pages,
+ * including the header, footer, mobile menu, and loading indicators.
+ */
+
+// Load the same header and footer across all three MovieScope pages.
 export async function loadHeaderFooter() {
   const header = document.querySelector("#main-header");
   const footer = document.querySelector("#main-footer");
@@ -5,6 +13,8 @@ export async function loadHeaderFooter() {
   if (header) {
     const headerResponse = await fetch("/partials/header.html");
     header.innerHTML = await headerResponse.text();
+
+    // Initialize the hamburger menu only after the header is loaded.
     setupMobileMenu();
   }
 
@@ -13,6 +23,7 @@ export async function loadHeaderFooter() {
     footer.innerHTML = await footerResponse.text();
   }
 
+  // Keep the copyright year current without updating the HTML manually.
   const year = document.querySelector("#current-year");
 
   if (year) {
@@ -20,6 +31,12 @@ export async function loadHeaderFooter() {
   }
 }
 
+/*
+ * Mobile Navigation
+ *
+ * I added this to make MovieScope's navigation work on smaller screens
+ * while keeping the regular navigation visible on desktop.
+ */
 function setupMobileMenu() {
   const menuButton = document.querySelector("#menu-toggle");
   const navigation = document.querySelector("#main-nav");
@@ -29,6 +46,7 @@ function setupMobileMenu() {
   menuButton.addEventListener("click", () => {
     const isOpen = navigation.classList.toggle("open");
 
+    // Update accessibility information as the menu opens or closes.
     menuButton.setAttribute("aria-expanded", isOpen);
 
     if (isOpen) {
@@ -41,6 +59,12 @@ function setupMobileMenu() {
   });
 }
 
+/*
+ * Loading Indicators
+ *
+ * I use these helpers to give users feedback while MovieScope
+ * waits for movie data instead of leaving the page looking empty.
+ */
 export function showLoading(containerId, message = "Loading...") {
   const container = document.querySelector(containerId);
 
