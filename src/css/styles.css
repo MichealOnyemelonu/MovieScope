@@ -380,3 +380,28 @@ button {
 .movie-ratings strong {
   color: var(--color-primary);
 }
+
+/* Movie Trailer */
+
+.trailer-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+}
+
+.trailer-section h2 {
+  margin-bottom: 1.5rem;
+}
+
+#movie-trailer {
+  width: 100%;
+  max-width: 900px;
+}
+
+#movie-trailer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  border: none;
+  border-radius: 0.75rem;
+}

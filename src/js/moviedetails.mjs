@@ -3,6 +3,7 @@ import { loadHeaderFooter } from "./utils.mjs";
 import {
   getMovieDetails,
   getMovieCredits,
+  getMovieVideos,
 } from "./api.mjs";
 
 import { getOMDbMovie } from "./omdb.mjs";
@@ -150,6 +151,45 @@ function displayMovieCast(cast) {
   });
 }
 
+function displayMovieTrailer(videos) {
+  const container = document.querySelector("#movie-trailer");
+
+  if (!container) return;
+
+  const trailer =
+    videos.find(
+      (video) =>
+        video.site === "YouTube" &&
+        video.type === "Trailer" &&
+        video.official === true
+    ) ||
+    videos.find(
+      (video) =>
+        video.site === "YouTube" &&
+        video.type === "Trailer"
+    );
+
+  if (!trailer) {
+    container.textContent = "No trailer available for this movie.";
+    return;
+  }
+
+  const iframe = document.createElement("iframe");
+
+  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}`;
+
+  iframe.title = trailer.name || "Movie trailer";
+
+  iframe.loading = "lazy";
+
+  iframe.allow =
+    "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  iframe.allowFullscreen = true;
+
+  container.replaceChildren(iframe);
+}
+
 async function loadMovieDetails() {
   const message = document.querySelector("#details-message");
 
@@ -166,6 +206,21 @@ async function loadMovieDetails() {
 
 
     message.textContent = "";
+
+    try {
+  const videoData = await getMovieVideos(movieId);
+
+  displayMovieTrailer(videoData.results || []);
+} catch (error) {
+  console.error("Unable to load trailer:", error);
+
+  const container = document.querySelector("#movie-trailer");
+
+  if (container) {
+    container.textContent =
+      "Trailer is currently unavailable.";
+  }
+}
 
     if (movie.imdb_id) {
   try {
