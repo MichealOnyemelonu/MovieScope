@@ -1,4 +1,9 @@
-/* Responsive styles for movie cards */
+/* ==========================================
+   MovieScope - Movie Card Components
+   Styles shared by movie discovery and results
+   ========================================== */
+
+/* Movie section and grid layout */
 
 .movie-section {
   max-width: 1200px;
@@ -6,18 +11,34 @@
   padding: 2rem;
 }
 
+/* Display movie cards in a four-column desktop grid.
+   Smaller screen layouts are handled in responsive.css. */
+
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
+/* Movie card container */
+
 .movie-card {
   overflow: hidden;
   background-color: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
+
+  /* Animate cards when they are dynamically rendered. */
+  animation: fadeInUp 0.6s ease-out both;
+
+  /* Smoothly animate hover interactions. */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+/* Maintain a consistent poster ratio regardless
+   of the original image dimensions. */
 
 .movie-poster {
   display: block;
@@ -26,22 +47,21 @@
   object-fit: cover;
 }
 
+/* Movie information */
+
 .movie-info {
   padding: 1rem;
 }
 
 .movie-title {
   margin: 0 0 0.5rem;
-
   font-size: var(--font-size-md);
 }
 
 .movie-meta {
   display: flex;
   justify-content: space-between;
-
   margin-bottom: 1rem;
-
   color: var(--color-text-light);
 }
 
@@ -50,14 +70,17 @@
   margin-bottom: 0.5rem;
 }
 
+/* ==========================================
+   Movie Card Buttons
+   ========================================== */
+
+/* Shared styles for details and watchlist actions. */
+
 .details-button,
 .watchlist-button {
   display: inline-block;
-
   padding: 0.6rem 0.8rem;
-
   border-radius: 0.4rem;
-
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
@@ -66,31 +89,35 @@
   color: var(--color-primary);
 }
 
-/* Responsive styles for movie cards */
+/* Add-to-watchlist button */
 
 .watchlist-button {
   margin-top: 1rem;
   padding: 0.6rem 1rem;
-
   background-color: var(--color-primary);
   color: white;
-
   border: none;
   border-radius: 0.4rem;
-
   cursor: pointer;
 }
+
+/* Indicate movies already saved to localStorage.
+   Disabled buttons also prevent repeated user clicks. */
 
 .watchlist-button:disabled {
   background-color: var(--color-background-light);
   color: var(--color-text-light);
   border: 1px solid var(--color-border);
-
   cursor: default;
   opacity: 0.85;
 }
 
-/* Movie card entrance animation */
+/* ==========================================
+   CSS Animations
+   ========================================== */
+
+/* Fade and slide movie cards into view when
+   trending or search results are rendered. */
 
 @keyframes fadeInUp {
   from {
@@ -104,17 +131,7 @@
   }
 }
 
-.movie-card {
-  animation: fadeInUp 0.6s ease-out both;
-}
-
-/* Movie card hover effect */
-
-.movie-card {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
+/* Lift movie cards slightly when hovered over. */
 
 .movie-card:hover {
   transform: translateY(-8px);
