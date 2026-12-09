@@ -1,3 +1,9 @@
+import {
+  addToWatchlist,
+  isMovieInWatchlist,
+} from "./watchList.mjs";
+
+
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 function movieCardTemplate(movie) {
@@ -52,16 +58,43 @@ function movieCardTemplate(movie) {
 export function renderMovieList(movies) {
   const movieList = document.querySelector("#movie-list");
 
-  if (!movieList) {
-    return;
-  }
+  if (!movieList) return;
 
-  if (!movies || movies.length === 0) {
-    movieList.innerHTML = "";
+  if (!Array.isArray(movies) || movies.length === 0) {
+    movieList.replaceChildren();
     return;
   }
 
   movieList.innerHTML = movies
     .map(movieCardTemplate)
     .join("");
+
+  const buttons = movieList.querySelectorAll(".watchlist-button");
+
+  buttons.forEach((button) => {
+    const movieId = Number(button.dataset.movieId);
+
+    const movie = movies.find(
+      (item) => Number(item.id) === movieId
+    );
+
+    if (!movie) return;
+
+    // Check whether this movie is already saved.
+    if (isMovieInWatchlist(movieId)) {
+      button.textContent = "✓ Saved";
+      button.disabled = true;
+    }
+
+    button.addEventListener("click", () => {
+      const saved = addToWatchlist(movie);
+
+      if (saved || isMovieInWatchlist(movieId)) {
+        button.textContent = "✓ Saved";
+        button.disabled = true;
+      } else {
+        button.textContent = "Unable to save";
+      }
+    });
+  });
 }
