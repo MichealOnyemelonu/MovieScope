@@ -1,8 +1,15 @@
-:root {
-  /* =========================
-     COLOR VARIABLES
-     ========================= */
+/* ==========================================
+   MovieScope - Global Styles
 
+   Defines shared colors, typography, layouts,
+   navigation, movie details, and UI components.
+   ========================================== */
+
+/* ==========================================
+   1. Design Tokens: Colors and Typography
+   ========================================== */
+
+:root {
   /* Primary brand colors */
   --color-primary: #102a43;
   --color-primary-light: #243b53;
@@ -21,16 +28,11 @@
   --color-text-light: #486581;
   --color-text-white: #ffffff;
 
-  /* Border colors */
+  /* Borders and ratings */
   --color-border: #bcccdc;
-
-  /* Rating color */
   --color-rating: #334e68;
 
-  /* =========================
-     TYPOGRAPHY
-     ========================= */
-
+  /* Font families */
   --font-heading: Arial, Helvetica, sans-serif;
   --font-body: Arial, Helvetica, sans-serif;
 
@@ -54,17 +56,24 @@
   --line-height-heading: 1.2;
 }
 
+/* ==========================================
+   2. Global Typography and Base Elements
+   ========================================== */
+
+/* Apply consistent typography and colors
+   across all MovieScope pages. */
+
 body {
   margin: 0;
-
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
-
   color: var(--color-text);
   background-color: var(--color-background);
 }
+
+/* Establish a consistent heading hierarchy. */
 
 h1,
 h2,
@@ -87,50 +96,52 @@ h3 {
   font-size: var(--font-size-lg);
 }
 
-.site-header {
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-
-.main-nav a {
-  color: var(--color-text);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-}
-
-.main-nav a:hover {
-  color: var(--color-accent);
-}
+/* Shared button styling. */
 
 button {
   background-color: var(--color-primary);
   color: var(--color-text-white);
-
   font-family: var(--font-body);
   font-weight: var(--font-weight-semibold);
 }
 
-.menu-toggle {
-  display: none;
-}
+/* ==========================================
+   3. Header and Navigation
+   ========================================== */
 
-.main-nav ul {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
+/* Shared header used across the application's
+   three pages through reusable HTML partials. */
 
-.main-nav a {
+.site-header {
+  width: 100%;
+  background-color: var(--color-background);
   color: var(--color-text);
-  text-decoration: none;
-  font-weight: var(--font-weight-medium);
+  border-bottom: 1px solid var(--color-border);
 }
+
+/* Center branding and navigation on desktop.
+   Mobile adjustments are handled in responsive.css. */
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  gap: 0.75rem;
+}
+
+/* MovieScope branding and SVG logo. */
 
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  text-decoration: none;
 
   color: var(--color-primary);
   font-family: var(--font-heading);
@@ -138,6 +149,9 @@ button {
   font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
+
+/* Constrain the SVG logo to prevent it from
+   affecting the header's overall dimensions. */
 
 .logo-icon {
   display: block;
@@ -155,30 +169,38 @@ button {
   color: var(--color-primary);
 }
 
-/* header styles */
-.site-header {
-  width: 100%;
-  background-color: var(--color-background);
-  border-bottom: 1px solid var(--color-border);
+/* Hide the hamburger button on desktop.
+   It becomes visible at smaller breakpoints. */
+
+.menu-toggle {
+  display: none;
 }
 
-.header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+/* Desktop navigation layout. */
 
+.main-nav ul {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  text-align: center;
-  gap: 0.75rem;
+  gap: 2rem;
+  list-style: none;
 }
 
-/* header styles */
+.main-nav a {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
 
-/* footer styles */
+.main-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* ==========================================
+   4. Footer
+   ========================================== */
+
+/* Shared footer with centered attribution
+   and copyright information. */
+
 .site-footer {
   width: 100%;
   background-color: var(--color-primary);
@@ -189,7 +211,6 @@ button {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem;
-
   text-align: center;
 }
 
@@ -197,9 +218,12 @@ button {
   margin: 0.25rem 0;
 }
 
-/* Responsive styles for header and navigation */
+/* ==========================================
+   5. Movie Discovery and Search
+   ========================================== */
 
-/* week 6 */
+/* Keep the discovery interface centered
+   and prevent content from becoming too wide. */
 
 .discover-section {
   max-width: 1200px;
@@ -211,6 +235,9 @@ button {
   margin-bottom: 1.5rem;
 }
 
+/* Arrange the search input and button horizontally
+   on larger screens. */
+
 .search-form {
   display: flex;
   gap: 0.75rem;
@@ -219,12 +246,10 @@ button {
 
 .search-form input {
   flex: 1;
-
   padding: 0.75rem 1rem;
 
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
-
   font: inherit;
 }
 
@@ -241,10 +266,11 @@ button {
   cursor: pointer;
 }
 
+/* Group genre and sorting controls together. */
+
 .filter-controls {
   display: flex;
   gap: 1rem;
-
   margin-bottom: 2rem;
 }
 
@@ -256,18 +282,23 @@ button {
 
 .filter-controls select {
   padding: 0.6rem;
-
   border: 1px solid var(--color-border);
   border-radius: 0.4rem;
-
   font: inherit;
 }
+
+/* Display search feedback and API messages. */
 
 .movie-message {
   margin: 1rem 0;
 }
 
-/* Movie Details */
+/* ==========================================
+   6. Movie Details
+   ========================================== */
+
+/* Limit the width of movie details and
+   maintain consistent page spacing. */
 
 .movie-details-container {
   max-width: 1200px;
@@ -284,6 +315,9 @@ button {
   text-decoration: none;
 }
 
+/* Display the movie poster beside its metadata
+   on desktop screens. */
+
 .movie-details-layout {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -296,6 +330,9 @@ button {
   border-radius: 0.75rem;
   object-fit: cover;
 }
+
+/* Provide a visual placeholder when a poster
+   is unavailable. */
 
 .poster-placeholder {
   padding: 3rem 1rem;
@@ -315,7 +352,12 @@ button {
   margin-top: 1.5rem;
 }
 
-/* Cast */
+/* ==========================================
+   7. Movie Cast
+   ========================================== */
+
+/* Display cast members in a four-column grid
+   on desktop screens. */
 
 .cast-section {
   margin-top: 3rem;
@@ -335,6 +377,8 @@ button {
   background-color: var(--color-background);
 }
 
+/* Maintain consistent cast image dimensions. */
+
 .cast-card img {
   display: block;
   width: 100%;
@@ -351,7 +395,12 @@ button {
   font-size: var(--font-size-md);
 }
 
-/* Movie ratings */
+/* ==========================================
+   8. Movie Ratings
+   ========================================== */
+
+/* Group TMDB, IMDb, and Rotten Tomatoes ratings
+   into a visually distinct information panel. */
 
 .movie-ratings {
   margin: 1.5rem 0;
@@ -375,7 +424,12 @@ button {
   color: var(--color-primary);
 }
 
-/* Movie Trailer */
+/* ==========================================
+   9. Movie Trailer
+   ========================================== */
+
+/* Keep embedded trailers responsive using
+   the standard widescreen 16:9 aspect ratio. */
 
 .trailer-section {
   max-width: 1200px;
@@ -400,7 +454,12 @@ button {
   border-radius: 0.75rem;
 }
 
-/* Loading indicator */
+/* ==========================================
+   10. Loading Indicators
+   ========================================== */
+
+/* Display a spinning indicator while
+   asynchronous API requests are processing. */
 
 .loading-spinner {
   width: 42px;
@@ -416,6 +475,8 @@ button {
   margin: 2rem auto;
 }
 
+/* Rotate the spinner continuously. */
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -428,7 +489,12 @@ button {
   margin: 1rem 0;
 }
 
-/* Accessibility */
+/* ==========================================
+   11. Accessibility: Reduced Motion
+   ========================================== */
+
+/* Disable spinner animation when the user
+   prefers reduced motion. */
 
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner {
@@ -436,13 +502,18 @@ button {
   }
 }
 
+/* ==========================================
+   12. Empty States
+   ========================================== */
+
+/* Display feedback when searches, filters,
+   or movie collections return no results. */
+
 .empty-state {
   grid-column: 1 / -1;
-
   padding: 2rem;
 
   text-align: center;
-
   background-color: var(--color-background-light);
 
   border: 1px solid var(--color-border);

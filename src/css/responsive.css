@@ -1,7 +1,23 @@
+/* ==========================================
+   MovieScope - Responsive Styles
+   Controls layouts across mobile, tablet,
+   and desktop screen sizes.
+   ========================================== */
+
+/* ==========================================
+   Tablet and Mobile Navigation
+   Screens 768px wide and below
+   ========================================== */
+
 @media (max-width: 768px) {
+  /* Position the header relative to its container
+     so the dropdown menu appears below it. */
+
   .header-container {
     position: relative;
   }
+
+  /* Display the hamburger button on smaller screens. */
 
   .menu-toggle {
     display: block;
@@ -12,9 +28,11 @@
     cursor: pointer;
   }
 
+  /* Hide the navigation until JavaScript adds
+     the 'open' class when the hamburger is clicked. */
+
   .main-nav {
     display: none;
-
     position: absolute;
     top: 100%;
     left: 0;
@@ -23,13 +41,16 @@
     background-color: var(--color-background);
     border-top: 1px solid var(--color-border);
     padding: 1rem;
-
     z-index: 1000;
   }
+
+  /* Show the navigation when the menu is opened. */
 
   .main-nav.open {
     display: block;
   }
+
+  /* Stack navigation links vertically. */
 
   .main-nav ul {
     flex-direction: column;
@@ -46,30 +67,64 @@
   }
 }
 
-/* Responsive styles for movie cards */
+/* ==========================================
+   Tablet Layout
+   Screens 768px wide and below
+   ========================================== */
 
 @media (max-width: 768px) {
+  /* Reduce the movie grid from four columns
+     to two columns on tablet-sized screens. */
+
   .movie-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Reduce spacing around movie collections. */
+
   .movie-section {
     padding: 1rem;
   }
-}
 
-@media (max-width: 480px) {
-  .movie-grid {
+  /* Stack the movie poster and information
+     vertically instead of side by side. */
+
+  .movie-details-layout {
     grid-template-columns: 1fr;
   }
-}
-/* Responsive styles for movie cards */
 
-/* week 6 */
+  /* Keep movie posters from becoming too wide. */
+
+  .details-poster {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  /* Display cast members in two columns. */
+
+  .cast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .movie-details-container {
+    padding: 1rem;
+  }
+}
+
+/* ==========================================
+   Mobile Search and Filter Layout
+   Screens 600px wide and below
+   ========================================== */
+
 @media (max-width: 600px) {
+  /* Reduce horizontal spacing on mobile devices. */
+
   .discover-section {
     padding: 1rem;
   }
+
+  /* Stack the search input and button vertically
+     to prevent them from becoming too narrow. */
 
   .search-form {
     flex-direction: column;
@@ -78,6 +133,9 @@
   .search-form button {
     width: 100%;
   }
+
+  /* Stack genre and sorting controls vertically
+     for easier interaction on smaller screens. */
 
   .filter-controls {
     flex-direction: column;
@@ -89,30 +147,33 @@
   }
 }
 
-@media (max-width: 768px) {
-  .movie-details-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .details-poster {
-    max-width: 350px;
-    margin: 0 auto;
-  }
-
-  .cast-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .movie-details-container {
-    padding: 1rem;
-  }
-}
+/* ==========================================
+   Small Mobile Layout
+   Screens 480px wide and below
+   ========================================== */
 
 @media (max-width: 480px) {
+  /* Display movie cards in a single column. */
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Display cast members in a single column
+     to avoid cramped content on small screens. */
+
   .cast-grid {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   Accessibility - Reduced Motion
+   ========================================== */
+
+/* Respect users who prefer reduced motion.
+   Disable movie-card entrance animations and
+   hover transitions to reduce visual movement. */
 
 @media (prefers-reduced-motion: reduce) {
   .movie-card {

@@ -4,37 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- SEO: Describe the purpose of the watchlist page. -->
     <meta
       name="description"
-      content="Discover movies and create your personal watchlist with MovieScope."
+      content="View and manage your saved movies with MovieScope. Keep track of movies you want to watch later."
     />
 
-    <title>MovieScope | Discover Movies</title>
+    <title>My Watchlist | MovieScope</title>
 
+    <!-- MovieScope favicon displayed in the browser tab. -->
     <link rel="icon" type="image/svg+xml" href="/images/SVG-preview.svg" />
 
+    <!-- Shared styles, movie-card components, and responsive layouts. -->
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/movie-cards.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
 
+    <!-- Load watchlist functionality and initialize the page. -->
     <script type="module" src="/js/watchList.mjs"></script>
   </head>
 
   <body>
+    <!-- Shared navigation loaded dynamically from header.html. -->
     <header class="divider" id="main-header"></header>
 
     <main class="watchlist-container">
+      <!-- Display and manage movies saved in browser localStorage. -->
       <section class="watchlist-section">
         <h1>My Watchlist</h1>
 
         <p>Movies you've saved to watch later.</p>
 
-        <p id="watchlist-message" role="status" aria-live="polite"></p>
+        <!-- Announce empty-watchlist messages and updates to screen readers. -->
+        <p
+          id="watchlist-message"
+          role="status"
+          aria-live="polite"
+        ></p>
 
+        <!-- JavaScript dynamically generates saved movie cards here.
+             Users can view movie details or remove saved movies. -->
         <div id="watchlist-movies" class="movie-grid"></div>
       </section>
     </main>
 
+    <!-- Shared footer loaded dynamically from footer.html. -->
     <footer id="main-footer"></footer>
   </body>
 </html>
