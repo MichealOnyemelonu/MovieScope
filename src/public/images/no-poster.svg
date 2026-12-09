@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <rect width="300" height="450" fill="#102a43"/>
+
+  <rect
+    x="65"
+    y="100"
+    width="170"
+    height="170"
+    rx="15"
+    fill="#243b53"
+  />
+
+  <path
+    d="M130 140 L130 230 L205 185 Z"
+    fill="#f4b942"
+  />
+
+  <text
+    x="150"
+    y="330"
+    text-anchor="middle"
+    font-family="Arial"
+    font-size="22"
+    fill="white"
+  >
+    MovieScope
+  </text>
+
+  <text
+    x="150"
+    y="365"
+    text-anchor="middle"
+    font-family="Arial"
+    font-size="16"
+    fill="#d9e2ec"
+  >
+    Poster Unavailable
+  </text>
+</svg>

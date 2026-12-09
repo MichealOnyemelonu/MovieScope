@@ -20,7 +20,7 @@ function displayMovieDetails(movie) {
 
   const poster = movie.poster_path
     ? `${IMAGE_BASE_URL}${movie.poster_path}`
-    : "";
+    : "/images/no-poster.svg";
 
   const genres = movie.genres
     .map((genre) => genre.name)
