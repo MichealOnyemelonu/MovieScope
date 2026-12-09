@@ -5,6 +5,8 @@ import {
   getMovieCredits,
 } from "./api.mjs";
 
+import { getOMDbMovie } from "./omdb.mjs";
+
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 loadHeaderFooter();
@@ -48,11 +50,28 @@ function displayMovieDetails(movie) {
           ${movie.runtime ? `${movie.runtime} minutes` : "N/A"}
         </p>
 
-        <p><strong>Rating:</strong> ⭐ ${rating}/10</p>
+        <div class="movie-ratings">
 
-        <p><strong>Popularity:</strong>
-          ${movie.popularity.toFixed(1)}
+        <h2>Movie Ratings</h2>
+        
+        <p><strong>TMDB:</strong> ⭐ ${rating}/10</p>
+        
+        <p>
+        <strong>IMDb:</strong>
+        <span id="imdb-rating">Loading...</span>
         </p>
+        
+        <p>
+        <strong>Rotten Tomatoes:</strong>
+        <span id="rotten-tomatoes-rating">Loading...</span>
+        </p>
+        
+      </div>
+      
+      <p>
+        <strong>Popularity:</strong>
+        ${movie.popularity.toFixed(1)}
+      </p>
 
         <h2>Overview</h2>
 
@@ -68,6 +87,30 @@ function displayMovieDetails(movie) {
     movie.overview || "No description available.";
 
   document.title = `${movie.title} | MovieScope`;
+}
+
+function displayOMDbRatings(omdbMovie) {
+  const imdbRating = document.querySelector("#imdb-rating");
+
+  const rottenTomatoesRating = document.querySelector(
+    "#rotten-tomatoes-rating"
+  );
+
+  if (!imdbRating || !rottenTomatoesRating) {
+    return;
+  }
+
+  imdbRating.textContent =
+    omdbMovie.imdbRating && omdbMovie.imdbRating !== "N/A"
+      ? `${omdbMovie.imdbRating}/10`
+      : "N/A";
+
+  const rottenTomatoes = omdbMovie.Ratings?.find(
+    (rating) => rating.Source === "Rotten Tomatoes"
+  );
+
+  rottenTomatoesRating.textContent =
+    rottenTomatoes?.Value || "N/A";
 }
 
 function displayMovieCast(cast) {
@@ -120,7 +163,31 @@ async function loadMovieDetails() {
 
     displayMovieDetails(movie);
 
+
+
     message.textContent = "";
+
+    if (movie.imdb_id) {
+  try {
+    const omdbMovie = await getOMDbMovie(movie.imdb_id);
+
+    if (omdbMovie) {
+      displayOMDbRatings(omdbMovie);
+    }
+  } catch (error) {
+    console.error("Unable to load OMDb ratings:", error);
+
+    displayOMDbRatings({
+      imdbRating: "N/A",
+      Ratings: [],
+    });
+  }
+} else {
+  displayOMDbRatings({
+    imdbRating: "N/A",
+    Ratings: [],
+  });
+}
 
     try {
       const credits = await getMovieCredits(movieId);
