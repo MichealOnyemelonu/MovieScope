@@ -80,3 +80,4 @@ export async function setupGenreFilter() {
   genreFilter.addEventListener("change", applyFiltersAndSorting);
   sortFilter.addEventListener("change", applyFiltersAndSorting);
 }
+

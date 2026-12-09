@@ -61,13 +61,25 @@ export function renderMovieList(movies) {
   if (!movieList) return;
 
   if (!Array.isArray(movies) || movies.length === 0) {
-    movieList.replaceChildren();
+    movieList.innerHTML = `
+    <p class="empty-state">
+       No movies found. Try another search or genre.
+    </p>
+    `;
     return;
   }
 
   movieList.innerHTML = movies
     .map(movieCardTemplate)
     .join("");
+  
+  movieList.querySelectorAll(".movie-poster").forEach((image) => {
+  image.addEventListener("error", () => {
+    if (!image.src.endsWith("/images/no-poster.svg")) {
+      image.src = "/images/no-poster.svg";
+    }
+  });
+});
 
   const buttons = movieList.querySelectorAll(".watchlist-button");
 
