@@ -46,3 +46,7 @@ export function getMovieDetails(movieId) {
 export function getMovieCredits(movieId) {
   return fetchFromTMDB(`/movie/${movieId}/credits`);
 }
+
+export function getMovieVideos(movieId) {
+  return fetchFromTMDB(`/movie/${movieId}/videos`);
+}
