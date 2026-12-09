@@ -5,44 +5,68 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- SEO: Describe the purpose of the movie-details page. -->
+    <meta
+      name="description"
+      content="Explore movie details, ratings, cast information, and trailers with MovieScope."
+    />
+
     <title>Movie Details | MovieScope</title>
 
+    <!-- MovieScope favicon displayed in the browser tab. -->
     <link rel="icon" type="image/svg+xml" href="/images/SVG-preview.svg" />
 
+    <!-- Shared styles, movie cards, and responsive layouts. -->
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/movie-cards.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
 
+    <!-- Initialize movie details and retrieve data from TMDB and OMDb. -->
     <script type="module" src="./js/moviedetails.mjs"></script>
   </head>
 
   <body>
+    <!-- Shared header and navigation loaded from header.html. -->
     <header id="main-header"></header>
 
     <main class="movie-details-container">
-      <a href="./index.html" class="back-link"> ← Back to Movies </a>
+      <!-- Return users to the movie discovery homepage. -->
+      <a href="./index.html" class="back-link">
+        ← Back to Movies
+      </a>
 
+      <!-- Main page heading ensures a clear semantic heading hierarchy. -->
       <h1 id="page-title">Movie Details</h1>
 
-      <p id="details-message" aria-live="polite">Loading movie details...</p>
+      <!-- Accessible status message for loading and API errors. -->
+      <p id="details-message" aria-live="polite">
+        Loading movie details...
+      </p>
 
+      <!-- JavaScript dynamically inserts the selected movie's
+           poster, title, description, metadata, and ratings here. -->
       <div id="movie-details"></div>
 
+      <!-- Trailer section populated using TMDB movie-video data. -->
       <section class="trailer-section">
         <h2>Watch Trailer</h2>
 
+        <!-- Embedded YouTube trailer or fallback message. -->
         <div id="movie-trailer">
           <p>Loading trailer...</p>
         </div>
       </section>
 
+      <!-- Cast section populated using TMDB credits data. -->
       <section class="cast-section">
         <h2>Top Cast</h2>
 
+        <!-- JavaScript dynamically generates cast cards here. -->
         <div id="movie-cast" class="cast-grid"></div>
       </section>
     </main>
 
+    <!-- Shared footer loaded from footer.html. -->
     <footer id="main-footer"></footer>
   </body>
 </html>
